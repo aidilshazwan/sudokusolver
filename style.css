@@ -1,0 +1,131 @@
+:root {
+  --cell-size: 52px;
+  --gap: 0px;
+  --border: #333;
+  --accent: #2563eb;
+  --error: #ef4444;
+  --bg: #f7f7f8;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: #111;
+}
+
+.container {
+  max-width: 740px;
+  margin: 32px auto;
+  padding: 16px;
+}
+
+h1.title { 
+  margin: 0 0 12px; 
+  font-size: 2rem; 
+  font-weight: 800; 
+  text-align: center; 
+  letter-spacing: 0.02em; 
+}
+
+.board-wrap { display: flex; justify-content: center; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(9, var(--cell-size));
+  grid-template-rows: repeat(9, var(--cell-size));
+  gap: var(--gap);
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #999;
+  outline: none;
+  background: #fff;
+  caret-color: var(--accent);
+  transition: background-color .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.cell:focus { border-color: var(--accent); box-shadow: 0 0 0 2px #2563eb22; }
+
+/* Thicker borders for 3×3 sub-boxes */
+.cell.r0, .cell.r3, .cell.r6 { border-top: 2px solid var(--border); }
+.cell.r8 { border-bottom: 2px solid var(--border); }
+.cell.r2, .cell.r5 { border-bottom: 2px solid var(--border); }
+.cell.c0, .cell.c3, .cell.c6 { border-left: 2px solid var(--border); }
+.cell.c8 { border-right: 2px solid var(--border); }
+.cell.c2, .cell.c5 { border-right: 2px solid var(--border); }
+
+.cell.error { background: #ffecec !important; border-color: var(--error); color: #b91c1c !important; }
+
+.controls { display: flex; gap: 10px; justify-content: center; margin: 16px 0; }
+.btn {
+  padding: 10px 14px;
+  border: 1px solid #bbb;
+  background: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: #f3f4f6; }
+.btn.primary { border-color: var(--accent); color: white; background: var(--accent); }
+.btn.primary:hover { background: #1d4ed8; }
+/* removed floating Solve button */
+
+.status { text-align: center; min-height: 36px; color: #333; }
+.status.error { color: var(--error); }
+/* Modern pill for Solved! */
+.status.success {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f2fbf5;
+  color: #166534;
+  border: 1px solid #86efac;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  animation: fadeIn .18s ease-out;
+}
+.status.success::before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Prefilled number highlight */
+.cell.given { background-color: #dbe9ff; }
+
+@media (max-width: 520px) {
+  :root { --cell-size: 40px; }
+}
+
+/* Neutral highlight for same-number cells */
+.cell.same { background-color: #f5f6f7; box-shadow: inset 0 0 0 2px #111; }
